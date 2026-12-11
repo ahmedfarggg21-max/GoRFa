@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>غرفة مشاهدة</title>
+<link rel="icon" href="/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="vwrap"><div id="ytw"><div id="yt"></div></div><video id="vid" playsinline></video></div>
+
+  <div id="empty"><div class="box">
+    <img src="/logo.svg" alt="" width="64" height="64" style="margin:auto">
+    <h2>الصق رابط الفيديو</h2>
+    <p style="color:var(--muted)">يوتيوب، أو رابط مباشر (mp4 / webm / m3u8)</p>
+    <input id="url2" placeholder="https://..." dir="ltr">
+    <button class="btn" id="go2">تشغيل للجميع</button>
+  </div></div>
+
+  <div class="top">
+    <div class="logo"><img src="/logo.svg" alt=""><span id="rname"></span></div>
+    <button class="pill ib" id="copy" title="نسخ رابط الدعوة">الكود: <b id="code"></b></button>
+    <span class="pill" id="cnt"></span>
+    <input id="url" placeholder="رابط الفيديو" dir="ltr">
+    <button class="btn" id="go">تشغيل</button>
+  </div>
+
+  <div id="chat"><div id="msgs"></div>
+    <form id="cf"><input id="ci" placeholder="اكتب رسالة..." maxlength="300" autocomplete="off"></form></div>
+
+  <div class="bar">
+    <button class="ib" id="pp" title="تشغيل / إيقاف">▶</button>
+    <button class="ib" id="b10" title="رجوع 10 ثواني">−10</button>
+    <button class="ib" id="f10" title="تقديم 10 ثواني">+10</button>
+    <input type="range" id="seek" min="0" max="1000" value="0">
+    <span class="time" id="tm">0:00 / 0:00</span>
+    <input type="range" id="vol" min="0" max="1" step="0.05" value="1" title="الصوت">
+    <select id="q" title="الجودة"><option value="">الجودة</option></select>
+    <button class="ib" id="fit" title="ملء / احتواء">⤢</button>
+    <button class="ib" id="cb" title="الشات">💬</button>
+    <button class="ib" id="fs" title="ملء الشاشة">⛶</button>
+  </div>
+
+  <div id="gate"><form class="card" id="gf">
+    <div class="logo"><img src="/logo.svg" alt=""><span>غرفة <span id="gcode"></span></span></div>
+    <label>اسمك في الغرفة</label><input id="gname" required maxlength="20">
+    <button class="btn">دخول</button><div class="err" id="gerr"></div>
+  </form></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/room.js"></script>
+</body>
+</html>

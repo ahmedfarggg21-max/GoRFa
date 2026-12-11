@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شاهد مع أصحابك</title>
+<link rel="icon" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="home">
+  <header>
+    <div class="logo"><img src="/logo.svg" alt=""><span>اسم الموقع</span></div>
+  </header>
+  <h1>افتح غرفة، وابعت الكود، وشغّلوا الفيلم سوا.</h1>
+  <p class="sub">أي فيديو من يوتيوب أو رابط مباشر، والكل بيشوف نفس اللحظة في نفس الوقت.</p>
+  <div class="grid">
+    <form class="card" id="createF">
+      <h2>إنشاء غرفة</h2>
+      <label>اسمك</label><input id="cName" required maxlength="20">
+      <label>اسم الغرفة</label><input id="cRoom" maxlength="30" placeholder="سهرة الخميس">
+      <label>أقصى عدد أشخاص</label><input id="cMax" type="number" min="2" max="50" value="5">
+      <button class="btn">إنشاء الغرفة</button>
+      <div class="err" id="cErr"></div>
+    </form>
+    <form class="card" id="joinF">
+      <h2>انضمام لغرفة</h2>
+      <label>اسمك</label><input id="jName" required maxlength="20">
+      <label>كود الغرفة</label><input id="jCode" required maxlength="6" placeholder="ABC123" style="text-transform:uppercase;letter-spacing:.2em">
+      <button class="btn ghost">انضمام</button>
+      <div class="err" id="jErr"></div>
+    </form>
+  </div>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const sock = io(), $ = s => document.querySelector(s);
+const saved = sessionStorage.getItem('name') || '';
+$('#cName').value = $('#jName').value = saved;
+$('#createF').onsubmit = e => {
+  e.preventDefault();
+  sessionStorage.setItem('name', $('#cName').value.trim());
+  sock.emit('create', { roomName: $('#cRoom').value, max: $('#cMax').value }, r => {
+    sock.disconnect(); location.href = '/r/' + r.code;
+  });
+};
+$('#joinF').onsubmit = e => {
+  e.preventDefault();
+  sessionStorage.setItem('name', $('#jName').value.trim());
+  const code = $('#jCode').value.trim().toUpperCase();
+  sock.emit('join', { code, name: $('#jName').value }, r => {
+    if (!r.ok) return $('#jErr').textContent = r.error;
+    sock.disconnect(); location.href = '/r/' + code;
+  });
+};
+</script>
+</body>
+</html>
